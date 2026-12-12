@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" role="img" aria-label="ArchiveMind AI hero banner: a futuristic digital archive hall with holographic documents and a neural core">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04070f"/>
+      <stop offset="0.55" stop-color="#0a1024"/>
+      <stop offset="1" stop-color="#140f2e"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1730"/>
+      <stop offset="1" stop-color="#04060d"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#93c5fd"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#a5f3fc"/>
+      <stop offset="0.6" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurL" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="blurS" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0 H0 V80" fill="none" stroke="#1e3a8a" stroke-width="1" opacity="0.5"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="640" fill="url(#sky)"/>
+
+  <!-- distant vault arches -->
+  <g stroke="#1d4ed8" stroke-width="2" fill="none" opacity="0.5">
+    <path d="M120 470 V260 Q120 150 230 150 Q340 150 340 260 V470"/>
+    <path d="M360 470 V250 Q360 130 480 130 Q600 130 600 250 V470"/>
+    <path d="M1000 470 V250 Q1000 130 1120 130 Q1240 130 1240 250 V470"/>
+    <path d="M1260 470 V260 Q1260 150 1370 150 Q1480 150 1480 260 V470"/>
+  </g>
+  <g stroke="#7c3aed" stroke-width="1" fill="none" opacity="0.35">
+    <path d="M220 470 V280 Q220 210 280 210 Q340 210 340 280 V470"/>
+    <path d="M1060 470 V280 Q1060 210 1120 210 Q1180 210 1180 280 V470"/>
+  </g>
+
+  <!-- shelves with glowing records -->
+  <g opacity="0.85">
+    <rect x="70" y="330" width="330" height="150" rx="6" fill="#070c18" stroke="#1e40af"/>
+    <rect x="1240" y="330" width="300" height="150" rx="6" fill="#070c18" stroke="#1e40af"/>
+    <g fill="#0ea5e9" opacity="0.55">
+      <rect x="86" y="344" width="14" height="120"/><rect x="108" y="352" width="10" height="112"/>
+      <rect x="126" y="338" width="16" height="126"/><rect x="150" y="348" width="12" height="116"/>
+      <rect x="170" y="356" width="18" height="108"/><rect x="196" y="342" width="10" height="122"/>
+      <rect x="214" y="350" width="15" height="114"/><rect x="238" y="358" width="11" height="106"/>
+      <rect x="258" y="344" width="17" height="120"/><rect x="284" y="352" width="12" height="112"/>
+      <rect x="304" y="338" width="14" height="126"/><rect x="328" y="348" width="18" height="116"/>
+      <rect x="354" y="356" width="10" height="108"/><rect x="372" y="342" width="14" height="122"/>
+    </g>
+    <g fill="#a855f7" opacity="0.45">
+      <rect x="1256" y="346" width="14" height="118"/><rect x="1278" y="354" width="10" height="110"/>
+      <rect x="1296" y="340" width="16" height="124"/><rect x="1320" y="350" width="12" height="114"/>
+      <rect x="1340" y="358" width="18" height="106"/><rect x="1366" y="344" width="10" height="120"/>
+      <rect x="1384" y="352" width="15" height="112"/><rect x="1408" y="360" width="11" height="104"/>
+      <rect x="1428" y="346" width="17" height="118"/><rect x="1454" y="354" width="12" height="110"/>
+      <rect x="1474" y="340" width="14" height="124"/><rect x="1496" y="350" width="18" height="114"/>
+    </g>
+  </g>
+
+  <!-- floor -->
+  <path d="M0 470 H1600 V640 H0 Z" fill="url(#floor)"/>
+  <path d="M0 470 H1600" stroke="#22d3ee" stroke-width="2" opacity="0.8" filter="url(#glow)"/>
+  <g opacity="0.55">
+    <path d="M0 470 L300 640 M200 470 L420 640 M400 470 L560 640 M600 470 L720 640 M800 470 L880 640" stroke="#1e40af"/>
+    <path d="M1600 470 L1300 640 M1400 470 L1180 640 M1200 470 L1040 640 M1000 470 L880 640" stroke="#1e40af"/>
+    <path d="M0 500 H1600 M0 540 H1600 M0 590 H1600" stroke="#172554"/>
+    <path d="M0 540 H1600" stroke="#0e7490" opacity="0.6"/>
+  </g>
+
+  <!-- central platform -->
+  <ellipse cx="800" cy="512" rx="250" ry="44" fill="#0b1226" stroke="#22d3ee" stroke-width="2" opacity="0.9"/>
+  <ellipse cx="800" cy="508" rx="180" ry="26" fill="#22d3ee" opacity="0.12" filter="url(#blurS)"/>
+
+  <!-- holographic documents -->
+  <g filter="url(#glow)">
+    <g transform="translate(360 196) rotate(-12)">
+      <rect width="112" height="148" rx="6" fill="url(#paper)" opacity="0.9"/>
+      <g stroke="#1e3a8a" stroke-width="3" opacity="0.55">
+        <path d="M14 24 H98 M14 40 H86 M14 56 H98 M14 72 H72 M14 88 H92 M14 104 H64 M14 120 H88"/>
+      </g>
+      <rect x="72" y="8" width="30" height="22" rx="4" fill="none" stroke="#1e3a8a" stroke-width="2" opacity="0.5"/>
+    </g>
+    <g transform="translate(1130 180) rotate(10)">
+      <rect width="108" height="142" rx="6" fill="url(#paper)" opacity="0.88"/>
+      <g stroke="#4c1d95" stroke-width="3" opacity="0.5">
+        <path d="M14 24 H94 M14 40 H80 M14 56 H94 M14 72 H68 M14 88 H88 M14 104 H58 M14 120 H82"/>
+      </g>
+    </g>
+    <g transform="translate(520 120) rotate(6)">
+      <rect width="86" height="112" rx="5" fill="#dbeafe" opacity="0.55"/>
+      <g stroke="#1e40af" stroke-width="2" opacity="0.5"><path d="M12 20 H74 M12 34 H64 M12 48 H74 M12 62 H52 M12 76 H70 M12 90 H48"/></g>
+    </g>
+    <g transform="translate(980 110) rotate(-8)">
+      <rect width="92" height="120" rx="5" fill="#e9d5ff" opacity="0.5"/>
+      <g stroke="#6d28d9" stroke-width="2" opacity="0.45"><path d="M12 20 H80 M12 34 H68 M12 48 H80 M12 62 H56 M12 76 H74 M12 90 H52"/></g>
+    </g>
+  </g>
+
+  <!-- neural core -->
+  <circle cx="800" cy="300" r="150" fill="#22d3ee" opacity="0.18" filter="url(#blurL)"/>
+  <circle cx="800" cy="300" r="92" fill="url(#orb)" opacity="0.95"/>
+  <circle cx="800" cy="300" r="128" fill="none" stroke="url(#cyan)" stroke-width="2" opacity="0.8"/>
+  <circle cx="800" cy="300" r="166" fill="none" stroke="url(#violet)" stroke-width="1.5" stroke-dasharray="4 12" opacity="0.8"/>
+  <g stroke="#67e8f9" stroke-width="1.6" fill="none" opacity="0.85" filter="url(#glow)">
+    <path d="M800 172 L800 118"/>
+    <path d="M928 300 L1004 300"/>
+    <path d="M800 428 L800 486"/>
+    <path d="M672 300 L596 300"/>
+    <path d="M890 210 L944 170"/>
+    <path d="M710 210 L656 170"/>
+    <path d="M890 390 L944 430"/>
+    <path d="M710 390 L656 430"/>
+    <path d="M860 180 L900 140 L960 150"/>
+    <path d="M740 180 L700 140 L640 150"/>
+  </g>
+  <g fill="#a5f3fc">
+    <circle cx="800" cy="118" r="5"/><circle cx="1004" cy="300" r="5"/><circle cx="800" cy="486" r="5"/>
+    <circle cx="596" cy="300" r="5"/><circle cx="944" cy="170" r="4"/><circle cx="656" cy="170" r="4"/>
+    <circle cx="944" cy="430" r="4"/><circle cx="656" cy="430" r="4"/><circle cx="960" cy="150" r="4"/><circle cx="640" cy="150" r="4"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="1" opacity="0.55">
+    <path d="M760 300 Q800 262 840 300 Q800 338 760 300 Z" fill="#0b1020"/>
+    <circle cx="800" cy="300" r="10" fill="#22d3ee"/>
+  </g>
+
+  <!-- archivist silhouette (original, non-character) -->
+  <g transform="translate(1270 300)">
+    <path d="M0 190 Q10 96 64 72 Q118 96 128 190 Z" fill="#070b16" stroke="#334155"/>
+    <circle cx="64" cy="34" r="26" fill="#070b16" stroke="#64748b"/>
+    <path d="M40 30 Q64 -6 88 30 Q64 20 40 30" fill="#0f172a" stroke="#475569"/>
+    <path d="M40 60 Q64 78 88 60" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.8"/>
+    <path d="M18 120 Q64 156 110 120" fill="none" stroke="#a855f7" stroke-width="2" opacity="0.7"/>
+    <rect x="92" y="92" width="46" height="30" rx="4" fill="#0b1226" stroke="#22d3ee" opacity="0.9"/>
+    <path d="M100 100 H130 M100 108 H120" stroke="#67e8f9" stroke-width="2"/>
+  </g>
+
+  <!-- title glow -->
+  <ellipse cx="800" cy="560" rx="520" ry="70" fill="#4f46e5" opacity="0.18" filter="url(#blurL)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="800" y="556" text-anchor="middle" fill="#e2e8f0" font-size="78" font-weight="700" letter-spacing="4">ARCHIVE<tspan fill="#22d3ee">MIND</tspan> AI</text>
+    <text x="800" y="600" text-anchor="middle" fill="#a5b4fc" font-size="24" letter-spacing="7">DIGITAL ARCHIVES · DOCUMENT INTELLIGENCE · PRESERVATION</text>
+  </g>
+
+  <!-- foreground dust / data motes -->
+  <g fill="#67e8f9">
+    <circle cx="180" cy="120" r="2" opacity="0.8"/><circle cx="300" cy="80" r="1.5" opacity="0.6"/>
+    <circle cx="1420" cy="110" r="2" opacity="0.8"/><circle cx="1500" cy="240" r="1.5" opacity="0.6"/>
+    <circle cx="460" cy="300" r="1.5" opacity="0.5"/><circle cx="1180" cy="320" r="1.5" opacity="0.5"/>
+    <circle cx="220" cy="420" r="2" opacity="0.6"/><circle cx="1370" cy="430" r="2" opacity="0.6"/>
+  </g>
+  <rect width="1600" height="640" fill="url(#fade)" opacity="0.25"/>
+</svg>

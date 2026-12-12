@@ -1,0 +1,90 @@
+﻿services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-archivemind}
+      POSTGRES_USER: ${POSTGRES_USER:-archivemind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-archivemind}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-archivemind} -d ${POSTGRES_DB:-archivemind}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ai-engine:
+    build: ./ai-engine
+    environment:
+      ARCHIVEMIND_OCR_ENGINE: ${ARCHIVEMIND_OCR_ENGINE:-auto}
+      ARCHIVEMIND_AI_ENV: docker
+    ports:
+      - "8010:8010"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-archivemind}
+      POSTGRES_USER: ${POSTGRES_USER:-archivemind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-archivemind}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      SERVER_PORT: 18090
+      ARCHIVEMIND_AI_URL: http://ai-engine:8010
+      ARCHIVEMIND_JWT_SECRET: ${ARCHIVEMIND_JWT_SECRET:-please-change-this-to-a-long-random-secret-32-bytes-min}
+      ARCHIVEMIND_ADMIN_USERNAME: ${ARCHIVEMIND_ADMIN_USERNAME:-admin}
+      ARCHIVEMIND_ADMIN_PASSWORD: ${ARCHIVEMIND_ADMIN_PASSWORD:-ChangeMe!123}
+      ARCHIVEMIND_DEMO_DATA: ${ARCHIVEMIND_DEMO_DATA:-true}
+      ARCHIVEMIND_CORS_ORIGINS: ${ARCHIVEMIND_CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+    volumes:
+      - objects:/app/data
+    ports:
+      - "18090:18090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai-engine:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "sh", "-c", "wget -qO- http://127.0.0.1:18090/api/system/health >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  pgdata:
+  redisdata:
+  objects:

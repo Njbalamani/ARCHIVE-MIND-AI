@@ -1,0 +1,14 @@
+# Optional heavy ML stack. Not installed by default (large downloads, GPU/CPU trade-offs).
+# Install into the venv only after reviewing the AI evaluation and preservation docs.
+# Real OCR additionally requires the system Tesseract binary (and language traineddata).
+-r requirements.txt
+
+torch>=2.3
+torchvision>=0.18
+transformers>=4.45
+sentence-transformers>=3.0
+opencv-python-headless>=4.10
+pytesseract>=0.3.13
+easyocr>=1.7
+scikit-learn>=1.5
+numpy>=1.26

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Document processing pipeline diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#121031"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#67e8f9"/></marker>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="40" y="54" fill="#e2e8f0" font-size="28" font-weight="700">Document Processing Pipeline</text>
+    <text x="40" y="82" fill="#94a3b8" font-size="16">Validated ingest → hashed storage → text acquisition → enrichment → retrieval</text>
+
+    <g>
+      <rect x="40" y="150" width="180" height="110" rx="14" fill="#0b1226" stroke="#22d3ee" stroke-width="2"/>
+      <text x="62" y="188" fill="#67e8f9" font-size="18" font-weight="600">1. Upload</text>
+      <text x="62" y="214" fill="#cbd5e1" font-size="14">size + extension</text>
+      <text x="62" y="236" fill="#94a3b8" font-size="14">200 MB maximum</text>
+    </g>
+    <g>
+      <rect x="260" y="150" width="200" height="110" rx="14" fill="#0b1226" stroke="#3b82f6" stroke-width="2"/>
+      <text x="282" y="188" fill="#93c5fd" font-size="18" font-weight="600">2. Hash + store</text>
+      <text x="282" y="214" fill="#cbd5e1" font-size="14">SHA-256 object key</text>
+      <text x="282" y="236" fill="#94a3b8" font-size="14">deduplication</text>
+    </g>
+    <g>
+      <rect x="500" y="150" width="200" height="110" rx="14" fill="#0b1226" stroke="#818cf8" stroke-width="2"/>
+      <text x="522" y="188" fill="#a5b4fc" font-size="18" font-weight="600">3. Version</text>
+      <text x="522" y="214" fill="#cbd5e1" font-size="14">asset + document</text>
+      <text x="522" y="236" fill="#94a3b8" font-size="14">version row</text>
+    </g>
+    <g>
+      <rect x="740" y="150" width="200" height="110" rx="14" fill="#0b1226" stroke="#a855f7" stroke-width="2"/>
+      <text x="762" y="188" fill="#c084fc" font-size="18" font-weight="600">4. Text</text>
+      <text x="762" y="214" fill="#cbd5e1" font-size="14">OCR or reference</text>
+      <text x="762" y="236" fill="#94a3b8" font-size="14">human correction</text>
+    </g>
+    <g>
+      <rect x="980" y="150" width="180" height="110" rx="14" fill="#0b1226" stroke="#22d3ee" stroke-width="2"/>
+      <text x="1002" y="188" fill="#67e8f9" font-size="18" font-weight="600">5. Index</text>
+      <text x="1002" y="214" fill="#cbd5e1" font-size="14">tokens + embedding</text>
+      <text x="1002" y="236" fill="#94a3b8" font-size="14">search ready</text>
+    </g>
+
+    <g fill="none" stroke="url(#line)" stroke-width="2.5" marker-end="url(#a)">
+      <path d="M220 205 H256"/><path d="M460 205 H496"/><path d="M700 205 H736"/><path d="M940 205 H976"/>
+    </g>
+
+    <g>
+      <rect x="260" y="340" width="560" height="120" rx="14" fill="#080d1c" stroke="#334155"/>
+      <text x="284" y="376" fill="#e2e8f0" font-size="18" font-weight="600">Enrichment outputs</text>
+      <text x="284" y="404" fill="#94a3b8" font-size="15">metadata suggestions · classification · extractive summary</text>
+      <text x="284" y="428" fill="#94a3b8" font-size="15">all advisory, confidence-labelled, and reviewable</text>
+      <text x="284" y="450" fill="#64748b" font-size="14">immutable original bytes preserved; corrections versioned</text>
+    </g>
+    <g>
+      <rect x="880" y="340" width="280" height="120" rx="14" fill="#080d1c" stroke="#7c3aed" stroke-dasharray="6 8"/>
+      <text x="904" y="376" fill="#c084fc" font-size="18" font-weight="600">Honesty boundary</text>
+      <text x="904" y="404" fill="#94a3b8" font-size="15">missing OCR / handwriting</text>
+      <text x="904" y="428" fill="#94a3b8" font-size="15">reported as unavailable</text>
+      <text x="904" y="450" fill="#64748b" font-size="14">never fabricated</text>
+    </g>
+  </g>
+</svg>

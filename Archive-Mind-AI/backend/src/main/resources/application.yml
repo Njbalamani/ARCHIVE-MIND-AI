@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: archivemind-backend
+  profiles:
+    default: local
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 210MB
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+  data:
+    redis:
+      repositories:
+        enabled: false
+      timeout: 300ms
+      connect-timeout: 300ms
+
+server:
+  port: ${SERVER_PORT:18090}
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+archivemind:
+  jwt:
+    secret: ${ARCHIVEMIND_JWT_SECRET:archivemind-dev-secret-change-me-0123456789abcdef}
+    ttl-minutes: ${ARCHIVEMIND_JWT_TTL_MINUTES:720}
+  storage:
+    root: ${ARCHIVEMIND_STORAGE_ROOT:./data/objects}
+  ai:
+    base-url: ${ARCHIVEMIND_AI_URL:http://127.0.0.1:8010}
+    timeout-ms: ${ARCHIVEMIND_AI_TIMEOUT_MS:30000}
+  demo:
+    enabled: ${ARCHIVEMIND_DEMO_DATA:true}
+    admin-username: ${ARCHIVEMIND_ADMIN_USERNAME:admin}
+    admin-password: ${ARCHIVEMIND_ADMIN_PASSWORD:ChangeMe!123}
+  cors:
+    allowed-origins: ${ARCHIVEMIND_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173}

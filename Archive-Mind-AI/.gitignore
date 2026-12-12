@@ -1,0 +1,35 @@
+﻿# Java / Maven
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+ai-engine/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+ai-engine/.mypy_cache/
+
+# Runtime data / secrets
+backend/data/
+data/
+.env
+*.pid
+*.log
+*.db
+*.mv.db
+*.trace.db
+.DS_Store
+
+# Editor / OS
+.idea/
+.vscode/
+Thumbs.db

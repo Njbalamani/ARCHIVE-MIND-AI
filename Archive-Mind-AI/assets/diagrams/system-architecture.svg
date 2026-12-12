@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="ArchiveMind AI system architecture diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#060a16"/><stop offset="1" stop-color="#121031"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#67e8f9"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="40" y="52" fill="#e2e8f0" font-size="30" font-weight="700">ArchiveMind AI · System Architecture</text>
+    <text x="40" y="80" fill="#94a3b8" font-size="16">Browser SPA → backend API → AI engine and data stores</text>
+
+    <g>
+      <rect x="60" y="130" width="240" height="100" rx="14" fill="#0b1226" stroke="#22d3ee" stroke-width="2"/>
+      <text x="84" y="170" fill="#67e8f9" font-size="20" font-weight="600">Frontend SPA</text>
+      <text x="84" y="198" fill="#cbd5e1" font-size="15">React 18 · TypeScript · Vite</text>
+      <text x="84" y="220" fill="#94a3b8" font-size="14">:5173 dev · :8080 container</text>
+    </g>
+
+    <g>
+      <rect x="420" y="130" width="300" height="100" rx="14" fill="#0b1226" stroke="#818cf8" stroke-width="2"/>
+      <text x="444" y="170" fill="#a5b4fc" font-size="20" font-weight="600">Backend API</text>
+      <text x="444" y="198" fill="#cbd5e1" font-size="15">Spring Boot 3.4 · Java 21</text>
+      <text x="444" y="220" fill="#94a3b8" font-size="14">JWT · roles · audit · :18090</text>
+    </g>
+
+    <g>
+      <rect x="860" y="130" width="280" height="100" rx="14" fill="#0b1226" stroke="#a855f7" stroke-width="2"/>
+      <text x="884" y="170" fill="#c084fc" font-size="20" font-weight="600">AI Engine</text>
+      <text x="884" y="198" fill="#cbd5e1" font-size="15">FastAPI · Python 3.12</text>
+      <text x="884" y="220" fill="#94a3b8" font-size="14">baseline · honest capability</text>
+    </g>
+
+    <g>
+      <rect x="200" y="360" width="250" height="110" rx="14" fill="#0b1226" stroke="#334155"/>
+      <text x="224" y="398" fill="#e2e8f0" font-size="19" font-weight="600">PostgreSQL 16</text>
+      <text x="224" y="426" fill="#94a3b8" font-size="14">catalogue · records</text>
+      <text x="224" y="448" fill="#94a3b8" font-size="14">H2 for local development</text>
+    </g>
+
+    <g>
+      <rect x="500" y="360" width="220" height="110" rx="14" fill="#0b1226" stroke="#334155"/>
+      <text x="524" y="398" fill="#e2e8f0" font-size="19" font-weight="600">Redis 7</text>
+      <text x="524" y="426" fill="#94a3b8" font-size="14">optional cache</text>
+      <text x="524" y="448" fill="#94a3b8" font-size="14">in-memory fallback</text>
+    </g>
+
+    <g>
+      <rect x="770" y="360" width="300" height="110" rx="14" fill="#0b1226" stroke="#334155"/>
+      <text x="794" y="398" fill="#e2e8f0" font-size="19" font-weight="600">Content-addressed store</text>
+      <text x="794" y="426" fill="#94a3b8" font-size="14">SHA-256 object keys</text>
+      <text x="794" y="448" fill="#94a3b8" font-size="14">preservation copies</text>
+    </g>
+
+    <g>
+      <rect x="280" y="590" width="640" height="110" rx="14" fill="#080d1c" stroke="#1e40af" stroke-dasharray="6 8"/>
+      <text x="308" y="628" fill="#93c5fd" font-size="19" font-weight="600">Docker Compose deployment</text>
+      <text x="308" y="656" fill="#94a3b8" font-size="15">Nginx frontend · backend · ai-engine · PostgreSQL · Redis</text>
+      <text x="308" y="678" fill="#64748b" font-size="14">health checks · named volumes for database, cache, objects</text>
+    </g>
+
+    <g fill="none" stroke="url(#edge)" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M300 180 H416"/>
+      <path d="M720 180 H856"/>
+      <path d="M520 230 V356"/>
+      <path d="M610 230 V356"/>
+      <path d="M570 230 Q690 300 800 356"/>
+    </g>
+    <g fill="#94a3b8" font-size="13">
+      <text x="320" y="168">/api JSON</text>
+      <text x="730" y="168">/v1/*</text>
+      <text x="640" y="300">JDBC · RESP · FS</text>
+    </g>
+  </g>
+</svg>
